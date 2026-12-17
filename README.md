@@ -83,22 +83,17 @@ Built with **.NET 10** · **Angular 21 (SSR)** · **PostgreSQL** · **SignalR** 
 
 MechanicShop is designed using **Clean Architecture** principles with a strict dependency inversion flow. The deployment runs **two separate containers** on Azure Container Apps — one for the .NET API and one for the Angular SSR client.
 
-```
-┌────────────────────────────────────────────────────────┐
-│                    Presentation                        │
-│       API Controllers · Angular Client (SSR)           │
-├────────────────────────────────────────────────────────┤
-│                    Application                         │
-│       Commands / Queries (CQRS) · MediatR              │
-│   FluentValidation · Pipeline Behaviours               │
-├────────────────────────────────────────────────────────┤
-│                      Domain                            │
-│     Entities · Value Objects · Result<T> Monad         │
-├────────────────────────────────────────────────────────┤
-│                   Infrastructure                       │
-│   EF Core · PostgreSQL · Hybrid Cache · SignalR        │
-│   OpenTelemetry · Serilog · QuestPDF (Invoices)        │
-└────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+  PRES["Presentation\nAPI Controllers · Angular Client (SSR)"]
+  APP["Application\nCommands / Queries (CQRS) · MediatR\nFluentValidation · Pipeline Behaviours"]
+  DOM["Domain\nEntities · Value Objects · Result Monad"]
+  INFRA["Infrastructure\nEF Core · PostgreSQL · Hybrid Cache · SignalR\nOpenTelemetry · Serilog · QuestPDF (Invoices)"]
+
+  PRES --> APP
+  INFRA --> APP
+  APP --> DOM
+  INFRA --> DOM
 ```
 
 - **CQRS via MediatR** with pipeline behaviours for validation, caching, logging, and performance monitoring.
